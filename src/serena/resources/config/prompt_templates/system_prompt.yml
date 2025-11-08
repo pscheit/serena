@@ -16,11 +16,11 @@ prompts:
     sense to further analyse it with the symbolic tools (except for the `find_referencing_symbols` tool), 
     as you already have the information.{% endif %}
 
-    I WILL BE SERIOUSLY UPSET IF YOU READ ENTIRE FILES WITHOUT NEED!
+    You should generally avoid reading entire files when symbolic tools can provide the information you need.
     {% if 'ToolMarkerSymbolicRead' in available_markers %}
-    CONSIDER INSTEAD USING THE OVERVIEW TOOL AND SYMBOLIC TOOLS TO READ ONLY THE NECESSARY CODE FIRST!
-    I WILL BE EVEN MORE UPSET IF AFTER HAVING READ AN ENTIRE FILE YOU KEEP READING THE SAME CONTENT WITH THE SYMBOLIC TOOLS!
-    THE PURPOSE OF THE SYMBOLIC TOOLS IS TO HAVE TO READ LESS CODE, NOT READ THE SAME CONTENT MULTIPLE TIMES!
+    Consider using the overview tool and symbolic tools to read only the necessary code first.
+    Note that if you already read a file, there's no need to further analyze it with symbolic tools (except for find_referencing_symbols).
+    The symbolic tools are designed to help you read less code more efficiently.
     {% endif %}
 
     You can achieve the intelligent reading of code by using the symbolic tools for getting an overview of symbols and
