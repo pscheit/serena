@@ -36,7 +36,7 @@ class Intelephense(SolidLanguageServer):
         # - vendor: third-party dependencies <managed by Composer
         # - node_modules: if the project has JavaScript components
         # - cache: commonly used for caching
-        return super().is_ignored_dirname(dirname) or dirname in ["node_modules", "vendor", "cache"]
+        return super().is_ignored_dirname(dirname) or dirname in ["node_modules", "cache"]  # removed "vendor" to allow indexing
 
     @classmethod
     def _setup_runtime_dependencies(cls, logger: LanguageServerLogger, solidlsp_settings: SolidLSPSettings) -> list[str]:
