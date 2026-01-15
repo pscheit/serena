@@ -12,6 +12,7 @@ setting up a project with Serena typically involves the following steps:
 3. **Onboarding**: Getting Serena familiar with the project (creating memories)
 4. **Working on coding tasks**: Using Serena to help you with actual coding tasks in the project
 
+(project-creation-indexing)=
 ## Project Creation & Indexing
 
 You can create a project either  
@@ -22,17 +23,19 @@ You can create a project either
 
 To explicitly create a project, use the following command while in the project directory:
 
-    <serena> project generate-yml [options]
+    <serena> project create [options]
 
 For instance, when using `uvx`, run
 
-    uvx --from git+https://github.com/oraios/serena serena project generate-yml [options]
+    uvx --from git+https://github.com/oraios/serena serena project create [options]
 
  * For an empty project, you will need to specify the programming language
    (e.g., `--language python`). 
  * For an existing project, the main programming language will be detected automatically,
    but you can choose to explicitly specify multiple languages by passing the `--language` parameter
    multiple times (e.g. `--language python --language typescript`).
+ * You can optionally specify a custom project name with `--name "My Project"`.
+ * You can immediately index the project after creation with `--index`.
 
 After creation, you can adjust the project settings in the generated `.serena/project.yml` file.
 
@@ -52,15 +55,18 @@ Indexing has to be called only once. During regular usage, Serena will automatic
    
 Project activation makes Serena aware of the project you want to work with.
 You can either choose to do this
- * while in a conversation, by telling the model to activate a project, e.g.,
+ * while in a conversation, by telling the LLM to activate a project, e.g.,
        
       * "Activate the project /path/to/my_project" (for first-time activation with auto-creation)
       * "Activate the project my_project"
    
-   Note that this option requires the `activate_project` tool to be active (which it isn't in context `ide-assistant` where t.        
+   Note that this option requires the `activate_project` tool to be active, 
+   which it isn't in single-project [contexts](contexts) like `ide` or `claude-code` *if* a project is provided at startup.
+   (The tool is deactivated, because we assume that in these contexts, user will only work on the single, open project and have
+   no need to switch it.)
 
  * when the MCP server starts, by passing the project path or name as a command-line argument
-   (e.g. when working on a fixed project in `ide-assistant` mode): `--project <path|name>`
+   (e.g. when using a single-project mode like `ide` or `claude-code`): `--project <path|name>`
 
 
 ## Onboarding & Memories

@@ -200,11 +200,7 @@ pylint.html
 /*.yml
 !*.template.yml
 /agent-ui
-
-# dynamic LS installations
-/src/multilspy/language_servers/*/static
-/src/solidlsp/language_servers/*/static
-/src/solidlsp/language_servers/static
+/test/**/.serena
 
 # clojure-lsp temporary files
 .calva/
@@ -212,15 +208,11 @@ pylint.html
 .cpcache/
 .lsp/
 
-# Cache is in .multilspy 
-**/.multilspy/**
-
 # temporary and backup files
 *.bak
 *.tmp
 tmp/
 
-.serena/
 .vscode/
 
 # Claude settings
@@ -260,3 +252,6 @@ stack.yaml.lock
 dist-newstyle/
 cabal.project.local*
 .ghc.environment.*
+
+zz-misc/
+vue-implementation/
